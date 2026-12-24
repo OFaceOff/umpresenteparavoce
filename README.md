@@ -25,6 +25,14 @@ No GitHub: Settings, Pages, Deploy from a branch, `main` e `/ (root)`. O link fi
 | Inclinar o aparelho move o dedo e os emojis | Android |
 | Chacoalhar solta mais emojis | Android |
 
+## Foto com chapéu de Natal
+
+Ao abrir, a página pergunta se pode tirar uma foto. Se a pessoa permitir, a foto aparece com um chapéu no lugar do vídeo (a música continua). O chapéu pode ser arrastado. Se ela recusar, nada muda.
+
+A foto fica só na memória da página: não é salva nem enviada.
+
+A câmera só funciona com HTTPS (GitHub Pages) ou em `localhost`. Abrindo pelo IP do computador no celular, o pedido não aparece.
+
 ## Ajustes
 
 Os textos (nome, grito, recado e faixa do avião) ficam no `index.html`. No topo do `script.js`:
