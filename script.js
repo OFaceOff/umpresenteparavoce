@@ -20,6 +20,11 @@ const fundo = document.querySelector(".fundo-festa");
 const dedao = document.querySelector(".dedao-entrada");
 const corDaBarra = document.querySelector('meta[name="theme-color"]');
 const iconeDaAba = document.querySelector('link[rel="icon"]');
+const pedido = $("pedido");
+const permitir = $("permitir");
+const foto = $("foto");
+const fotoTela = $("fotoTela");
+const chapeu = $("chapeu");
 const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const arquivo = encodeURIComponent(CONFIG.video);
 const CORES_DA_BATIDA = ["#ff2e97", "#2747ff", "#7a1fff", "#ff6a1f"];
@@ -32,6 +37,11 @@ let batidaAtual = -1;
 let inicioDaFesta = 0;
 let inclinacao = 0;
 let proximaSacudida = 0;
+let temVideo = true;
+let recusouFoto = false;
+let arraste = null;
+let chapeuX = 0;
+let chapeuY = 0;
 
 document.documentElement.style.setProperty("--batida", `${60 / CONFIG.bpm}s`);
 
@@ -48,8 +58,61 @@ function vibrar(padrao) {
 }
 
 function semVideo() {
-  tv.hidden = true;
+  temVideo = false;
+  video.hidden = true;
   botaoSom.hidden = true;
+}
+
+function guardarFoto(camera) {
+  const lado = Math.min(camera.videoWidth, camera.videoHeight);
+  const x = (camera.videoWidth - lado) / 2;
+  const y = (camera.videoHeight - lado) * 0.4;
+  const pincel = fotoTela.getContext("2d");
+  pincel.setTransform(-1, 0, 0, 1, fotoTela.width, 0);
+  pincel.drawImage(camera, x, y, lado, lado, 0, 0, fotoTela.width, fotoTela.height);
+  foto.hidden = false;
+  tv.classList.add("com-foto");
+  document.body.classList.add("com-foto");
+}
+
+async function tirarFoto() {
+  permitir.disabled = true;
+  permitir.textContent = "Esperando a permissão...";
+  const camera = document.createElement("video");
+  let fluxo;
+  try {
+    fluxo = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } },
+      audio: false
+    });
+    if (recusouFoto) return;
+    camera.className = "camera";
+    camera.muted = true;
+    camera.playsInline = true;
+    camera.srcObject = fluxo;
+    document.body.append(camera);
+    await camera.play();
+    permitir.textContent = "Registrando momento...";
+    await new Promise((pronto) => setTimeout(pronto, 900));
+    if (recusouFoto || !camera.videoWidth) return;
+    guardarFoto(camera);
+    legenda.textContent = "Foto tirada 📸 Agora toca no presente pra abrir.";
+  } catch {
+  } finally {
+    fluxo?.getTracks().forEach((faixa) => faixa.stop());
+    camera.remove();
+    pedido.close();
+  }
+}
+
+function recusarFoto() {
+  recusouFoto = true;
+  pedido.close();
+}
+
+function pedirFoto() {
+  if (!navigator.mediaDevices?.getUserMedia || !pedido.showModal) return;
+  pedido.showModal();
 }
 
 function carregarVideo() {
@@ -79,7 +142,7 @@ function liberarSom() {
 }
 
 function soltarMusica() {
-  if (tv.hidden) return;
+  if (!temVideo) return;
   video.currentTime = CONFIG.inicio;
   tocar();
 }
@@ -94,7 +157,7 @@ function abrir() {
   estado = "abrindo";
   presente.classList.add("abrindo");
   legenda.textContent = "Abrindo...";
-  if (!tv.hidden) {
+  if (temVideo) {
     if (!video.getAttribute("src")) video.src = arquivo;
     liberarSom();
   }
@@ -122,8 +185,8 @@ function pintar(cor) {
 
 function marcarBatida(agora) {
   if (estado !== "festa") return;
-  if (!tv.hidden && video.paused) return;
-  const segundos = tv.hidden ? (agora - inicioDaFesta) / 1000 : video.currentTime - CONFIG.inicio;
+  if (temVideo && video.paused) return;
+  const segundos = temVideo ? video.currentTime - CONFIG.inicio : (agora - inicioDaFesta) / 1000;
   const batida = Math.max(0, Math.floor((segundos * CONFIG.bpm) / 60));
   if (batida === batidaAtual) return;
   batidaAtual = batida;
@@ -175,6 +238,23 @@ function festejar(x, y) {
 }
 
 presente.addEventListener("click", abrir);
+permitir.addEventListener("click", tirarFoto);
+$("recusar").addEventListener("click", recusarFoto);
+pedido.addEventListener("cancel", () => (recusouFoto = true));
+
+chapeu.addEventListener("pointerdown", (evento) => {
+  arraste = { x: evento.clientX - chapeuX, y: evento.clientY - chapeuY };
+  chapeu.setPointerCapture(evento.pointerId);
+  evento.preventDefault();
+});
+chapeu.addEventListener("pointermove", (evento) => {
+  if (!arraste) return;
+  chapeuX = evento.clientX - arraste.x;
+  chapeuY = evento.clientY - arraste.y;
+  chapeu.style.translate = `${chapeuX}px ${chapeuY}px`;
+});
+chapeu.addEventListener("pointerup", () => (arraste = null));
+chapeu.addEventListener("pointercancel", () => (arraste = null));
 
 $("denovo").addEventListener("click", () => {
   video.pause();
@@ -376,3 +456,4 @@ window.addEventListener("resize", ajustarTela);
 ajustarTela();
 requestAnimationFrame(animar);
 carregarVideo();
+pedirFoto();

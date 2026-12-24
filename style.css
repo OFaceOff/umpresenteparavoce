@@ -374,6 +374,137 @@ body[data-fase="festa"] .tv {
   z-index: 3;
 }
 
+.tv.com-foto video {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.camera {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.foto {
+  --lado: min(60vw, 23vh, 260px);
+  position: relative;
+  width: var(--lado);
+  margin-top: calc(var(--lado) * 0.24);
+}
+
+.foto canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 5px solid #fff;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.chapeu {
+  position: absolute;
+  left: 14%;
+  top: calc(var(--lado) * -0.22);
+  width: 72%;
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 4px 3px rgba(27, 15, 59, 0.35));
+}
+
+.chapeu:active {
+  cursor: grabbing;
+}
+
+.foto figcaption {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  pointer-events: none;
+  padding: 1px 10px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--tinta);
+  background: #fff;
+  border-radius: 999px;
+}
+
+body.com-foto .palco {
+  height: clamp(150px, 26vh, 420px);
+}
+
+body.com-foto .dedao {
+  font-size: min(44vw, 23vh, 300px);
+}
+
+.pedido {
+  margin: auto;
+  width: min(92vw, 380px);
+  padding: 22px 20px 14px;
+  border: 0;
+  border-radius: 28px;
+  color: var(--tinta);
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(51, 32, 92, 0.35);
+}
+
+.pedido::backdrop {
+  background: rgba(51, 32, 92, 0.45);
+}
+
+.pedido h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.pedido p {
+  margin: 10px 0 16px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.pedido button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.pedido-sim {
+  color: #fff;
+  background: #c9184a;
+}
+
+.pedido-sim:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.pedido-nao {
+  margin-top: 6px;
+  color: var(--tinta);
+  background: transparent;
+}
+
+.pedido button:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 2px;
+}
+
 .aereo {
   position: absolute;
   left: calc(50% - 50vw);

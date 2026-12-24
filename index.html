@@ -112,9 +112,25 @@
 
   <aside class="tv" id="tv">
     <video id="video" playsinline preload="auto" disablepictureinpicture aria-label="Clipe da música"></video>
+    <figure class="foto" id="foto" hidden>
+      <canvas id="fotoTela" width="720" height="720" role="img" aria-label="Sua foto com chapéu de Natal"></canvas>
+      <svg class="chapeu" id="chapeu" viewBox="0 0 200 150" aria-hidden="true">
+        <path d="M34 120C46 62 78 20 116 16c36-4 58 18 68 52l-20 5c-6-17-17-27-30-27 16 22 28 48 34 74z" fill="#e3263f" stroke="#7a0f22" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="18" y="112" width="164" height="32" rx="16" fill="#fff" stroke="#b9c8e2" stroke-width="4"/>
+        <circle cx="176" cy="76" r="20" fill="#fff" stroke="#b9c8e2" stroke-width="4"/>
+      </svg>
+      <figcaption>Arraste o chapéu pra ajustar</figcaption>
+    </figure>
   </aside>
 
   <div class="clarao" id="clarao" aria-hidden="true"></div>
+  <dialog class="pedido" id="pedido" aria-labelledby="pedidoTitulo">
+    <h2 id="pedidoTitulo">Aceita ai</h2>
+    <p>Pra completar o presente, aceite para ver a surpresa de forma completa no final. Ela fica só no seu aparelho: não é salva nem enviada.</p>
+    <button type="button" class="pedido-sim" id="permitir">Permitir, sou uma pessoa legal.</button>
+    <button type="button" class="pedido-nao" id="recusar">Agora não, sou uma pessoa chata.</button>
+  </dialog>
+
   <script src="script.js"></script>
 </body>
 </html>
