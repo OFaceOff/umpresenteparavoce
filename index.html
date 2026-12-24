@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Um presentinho pra Myllena 🎁</title>
+  <meta name="description" content="Abre com carinho e com o som ligado.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Um presentinho pra Myllena 🎁">
+  <meta property="og:description" content="Abre com carinho e com o som ligado.">
+  <meta name="theme-color" content="#bcd7ff">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Bungee&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-fase="presente">
+  <div class="fundo-festa" aria-hidden="true"></div>
+  <div class="chao" aria-hidden="true"></div>
+  <canvas id="efeitos" aria-hidden="true"></canvas>
+
+  <main>
+    <section class="cena-presente" id="cenaPresente">
+      <h1 id="titulo">Tem um presentinho pra você</h1>
+      <p class="legenda" id="legenda" aria-live="polite">Toca nele pra abrir. Com o som ligado fica mais especial 🔊</p>
+      <button type="button" class="presente" id="presente" aria-label="Abrir o presente">
+        <svg viewBox="0 0 240 260" aria-hidden="true">
+          <ellipse cx="120" cy="244" rx="94" ry="11" fill="#33205c" opacity=".16"/>
+          <g class="corpo">
+            <rect x="38" y="112" width="164" height="128" rx="20" fill="#ef476f"/>
+            <path d="M38 112h164v17H38z" fill="#cf335a"/>
+            <rect x="106" y="112" width="28" height="128" fill="#ffc83d"/>
+            <g fill="#ff9fb6">
+              <ellipse cx="60" cy="190" rx="12" ry="8"/>
+              <ellipse cx="180" cy="190" rx="12" ry="8"/>
+            </g>
+            <g class="cara-fofa">
+              <g class="olho">
+                <circle cx="80" cy="168" r="11" fill="#33205c"/>
+                <circle cx="84" cy="164" r="4" fill="#fff"/>
+              </g>
+              <g class="olho">
+                <circle cx="160" cy="168" r="11" fill="#33205c"/>
+                <circle cx="164" cy="164" r="4" fill="#fff"/>
+              </g>
+              <path d="M102 188q18 20 36 0" fill="none" stroke="#33205c" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <g class="cara-sapeca">
+              <circle cx="80" cy="168" r="11" fill="#33205c"/>
+              <circle cx="84" cy="164" r="4" fill="#fff"/>
+              <path d="M148 171q12-14 24 0" fill="none" stroke="#33205c" stroke-width="6" stroke-linecap="round"/>
+              <path d="M98 184h44q-2 22-22 22t-22-22z" fill="#33205c"/>
+              <path d="M108 196h24v14q-1 16-12 16t-12-16z" fill="#ff7aa8"/>
+              <path d="M120 198v16" stroke="#dd4f82" stroke-width="3" stroke-linecap="round"/>
+            </g>
+          </g>
+          <g class="tampa">
+            <rect x="26" y="78" width="188" height="40" rx="13" fill="#ff5c83"/>
+            <rect x="106" y="78" width="28" height="40" fill="#ffd35c"/>
+            <path d="M118 78C92 30 46 34 52 62c4 20 40 22 66 16z" fill="#ffc83d"/>
+            <path d="M122 78c26-48 72-44 66-16-4 20-40 22-66 16z" fill="#ffc83d"/>
+            <path d="M112 70C94 52 70 50 70 61s24 12 42 9z" fill="#e5a617"/>
+            <path d="M128 70c18-18 42-20 42-9s-24 12-42 9z" fill="#e5a617"/>
+            <rect x="104" y="60" width="32" height="24" rx="10" fill="#ffd35c"/>
+            <g transform="translate(176 92)">
+              <path d="M0 0q14 6 17 22" stroke="#33205c" stroke-width="2" fill="none"/>
+              <g transform="translate(17 22) rotate(9)">
+                <rect x="-36" y="0" width="80" height="30" rx="8" fill="#fff"/>
+                <circle cx="4" cy="6" r="3" fill="#bcd7ff"/>
+                <text x="4" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#33205c">pra Myllena</text>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </button>
+    </section>
+
+    <section class="cena-festa" id="cenaFesta" hidden>
+      <h2 class="grito" id="grito" aria-label="FODA-SE!">FODA-SE!</h2>
+      <div class="palco">
+        <div class="aereo" aria-hidden="true">
+          <div class="aviao">
+            <svg viewBox="0 0 380 100">
+              <path class="corda" d="M226 22 272 52 226 78"/>
+              <path class="faixa" d="M6 20H226V80H6L30 50Z"/>
+              <text id="faixaTexto" x="128" y="63" text-anchor="middle">MELENA</text>
+              <path d="M266 52 258 16h20l24 30z" fill="#ff5c83"/>
+              <path d="M264 46c34-14 82-14 100 4 4 10-4 20-16 22-30 6-66-2-84-16z" fill="#ffe600"/>
+              <path d="M318 40c10-9 28-7 33 7h-33z" fill="#bcd7ff"/>
+              <path d="M302 56h36l-24 36h-20z" fill="#ff5c83"/>
+              <ellipse class="helice" cx="370" cy="54" rx="5" ry="25" fill="#fff"/>
+              <circle cx="364" cy="54" r="6" fill="#ff5c83"/>
+            </svg>
+          </div>
+        </div>
+        <span class="lingua l1" aria-hidden="true">😛</span>
+        <span class="lingua l2" aria-hidden="true">😜</span>
+        <span class="lingua l3" aria-hidden="true">😝</span>
+        <span class="lingua l4" aria-hidden="true">😛</span>
+        <div class="dedao-entrada">
+          <div class="dedao" role="img" aria-label="Dedo do meio balançando">🖕</div>
+        </div>
+      </div>
+      <p class="recado" id="recado">Que sua luz acabe e o ar condicionado pare de funcionar!!! Morte a Penha!!!😛</p>
+      <div class="acoes">
+        <button type="button" id="denovo">De novo</button>
+        <button type="button" id="som">Parar o som</button>
+      </div>
+    </section>
+  </main>
+
+  <aside class="tv" id="tv">
+    <video id="video" playsinline preload="auto" disablepictureinpicture aria-label="Clipe da música"></video>
+  </aside>
+
+  <div class="clarao" id="clarao" aria-hidden="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
