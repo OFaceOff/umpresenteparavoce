@@ -3,7 +3,16 @@ const CONFIG = {
   inicio: 37,
   bpm: 132,
   tremer: 1000,
-  tampa: 400
+  tampa: 400,
+  pessoas: [
+    { nomes: ["myllena", "mylena"] },
+    {
+      nomes: ["linda", "lindinha", "lidy"],
+      faixa: "Lindinha",
+      recado: "você é realenga cara não era pra abrir, recarregue a página e escreva o nome Myllena."
+    }
+  ],
+  desconhecido: { recado: "Não te conheço mermão mas mesmo assim vai toma no cu também." }
 };
 
 const $ = (id) => document.getElementById(id);
@@ -25,6 +34,10 @@ const permitir = $("permitir");
 const foto = $("foto");
 const fotoTela = $("fotoTela");
 const chapeu = $("chapeu");
+const quem = $("quem");
+const campoNome = $("nome");
+const recado = $("recado");
+const faixaTexto = $("faixaTexto");
 const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const arquivo = encodeURIComponent(CONFIG.video);
 const CORES_DA_BATIDA = ["#ff2e97", "#2747ff", "#7a1fff", "#ff6a1f"];
@@ -39,6 +52,7 @@ let inclinacao = 0;
 let proximaSacudida = 0;
 let temVideo = true;
 let recusouFoto = false;
+let temNome = false;
 let arraste = null;
 let chapeuX = 0;
 let chapeuY = 0;
@@ -115,6 +129,23 @@ function pedirFoto() {
   pedido.showModal();
 }
 
+function pedirNome() {
+  if (!quem.showModal) return pedirFoto();
+  if (!quem.open) quem.showModal();
+}
+
+function aplicarNome(texto) {
+  const primeiro = texto.trim().split(/\s+/)[0].toLocaleLowerCase("pt-BR");
+  const pessoa = CONFIG.pessoas.find(({ nomes }) => nomes.includes(primeiro)) ?? CONFIG.desconhecido;
+  if (pessoa.faixa) faixaTexto.textContent = pessoa.faixa;
+  if (faixaTexto.textContent.length > 6) {
+    faixaTexto.setAttribute("textLength", "176");
+    faixaTexto.setAttribute("lengthAdjust", "spacingAndGlyphs");
+  }
+  if (pessoa.recado) recado.textContent = pessoa.recado;
+  titulos[1] = `😛 ${faixaTexto.textContent} 😛`;
+}
+
 function carregarVideo() {
   if (location.protocol === "file:") {
     video.src = arquivo;
@@ -154,6 +185,7 @@ function agendarMusica() {
 
 function abrir() {
   if (estado !== "presente") return;
+  if (!temNome && quem.showModal) return pedirNome();
   estado = "abrindo";
   presente.classList.add("abrindo");
   legenda.textContent = "Abrindo...";
@@ -241,6 +273,15 @@ presente.addEventListener("click", abrir);
 permitir.addEventListener("click", tirarFoto);
 $("recusar").addEventListener("click", recusarFoto);
 pedido.addEventListener("cancel", () => (recusouFoto = true));
+quem.addEventListener("cancel", (evento) => evento.preventDefault());
+$("quemForm").addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  if (!campoNome.value.trim()) return campoNome.focus();
+  aplicarNome(campoNome.value);
+  temNome = true;
+  quem.close();
+  pedirFoto();
+});
 
 chapeu.addEventListener("pointerdown", (evento) => {
   arraste = { x: evento.clientX - chapeuX, y: evento.clientY - chapeuY };
@@ -456,4 +497,4 @@ window.addEventListener("resize", ajustarTela);
 ajustarTela();
 requestAnimationFrame(animar);
 carregarVideo();
-pedirFoto();
+pedirNome();

@@ -25,6 +25,18 @@ No GitHub: Settings, Pages, Deploy from a branch, `main` e `/ (root)`. O link fi
 | Inclinar o aparelho move o dedo e os emojis | Android |
 | Chacoalhar solta mais emojis | Android |
 
+## Primeiro nome
+
+Antes de tudo a página pergunta o primeiro nome. Tanto faz usar maiúscula ou minúscula.
+
+| Nome | Avião | Recado |
+| --- | --- | --- |
+| Myllena, Mylena | o do `index.html` | o do `index.html` |
+| Linda, Lindinha, Lidy | Lindinha | pede para recarregar a página e escrever Myllena |
+| qualquer outro | o do `index.html` | avisa que não conhece a pessoa |
+
+Os nomes e recados ficam em `CONFIG`, no topo do `script.js`.
+
 ## Foto com chapéu de Natal
 
 Ao abrir, a página pergunta se pode tirar uma foto. Se a pessoa permitir, a foto aparece com um chapéu no lugar do vídeo (a música continua). O chapéu pode ser arrastado. Se ela recusar, nada muda.

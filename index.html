@@ -124,6 +124,13 @@
   </aside>
 
   <div class="clarao" id="clarao" aria-hidden="true"></div>
+  <dialog class="pedido" id="quem" aria-labelledby="quemTitulo">
+    <form method="dialog" id="quemForm">
+      <h2 id="quemTitulo">Qual é o seu primeiro nome?</h2>
+      <input type="text" id="nome" maxlength="30" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" aria-labelledby="quemTitulo" required>
+      <button type="submit" class="pedido-sim">Continuar</button>
+    </form>
+  </dialog>
   <dialog class="pedido" id="pedido" aria-labelledby="pedidoTitulo">
     <h2 id="pedidoTitulo">Aceita ai</h2>
     <p>Pra completar o presente, aceite para ver a surpresa de forma completa no final. Ela fica só no seu aparelho: não é salva nem enviada.</p>
