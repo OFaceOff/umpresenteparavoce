@@ -29,11 +29,11 @@ No GitHub: Settings, Pages, Deploy from a branch, `main` e `/ (root)`. O link fi
 
 Antes de tudo a página pergunta o primeiro nome. Tanto faz usar maiúscula ou minúscula.
 
-| Nome | Avião | Recado |
-| --- | --- | --- |
-| Myllena, Mylena | o do `index.html` | o do `index.html` |
-| Linda, Lindinha, Lidy | Lindinha | pede para recarregar a página e escrever Myllena |
-| qualquer outro | o do `index.html` | avisa que não conhece a pessoa |
+| Nome | Avião | Etiqueta do presente | Recado |
+| --- | --- | --- | --- |
+| Myllena, Mylena | o do `index.html` | o do `index.html` | o do `index.html` |
+| Linda, Lindinha, Lidy | Lindinha | pra Lindinha | pede para recarregar a página e escrever Myllena |
+| qualquer outro | o nome digitado | pra + o nome digitado | avisa que não conhece a pessoa |
 
 Os nomes e recados ficam em `CONFIG`, no topo do `script.js`.
 

@@ -1,6 +1,6 @@
 const CONFIG = {
   video: "Ananda, Joker Beats - Quero Que Tu Vá.mp4",
-  inicio: 37,
+  inicio: 36.05,
   bpm: 132,
   tremer: 1000,
   tampa: 400,
@@ -8,7 +8,7 @@ const CONFIG = {
     { nomes: ["myllena", "mylena"] },
     {
       nomes: ["linda", "lindinha", "lidy"],
-      faixa: "Lindinha",
+      apelido: "Lindinha",
       recado: "você é realenga cara não era pra abrir, recarregue a página e escreva o nome Myllena."
     }
   ],
@@ -38,6 +38,8 @@ const quem = $("quem");
 const campoNome = $("nome");
 const recado = $("recado");
 const faixaTexto = $("faixaTexto");
+const etiquetaTexto = $("etiquetaTexto");
+const etiquetaFundo = $("etiquetaFundo");
 const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const arquivo = encodeURIComponent(CONFIG.video);
 const CORES_DA_BATIDA = ["#ff2e97", "#2747ff", "#7a1fff", "#ff6a1f"];
@@ -134,13 +136,36 @@ function pedirNome() {
   if (!quem.open) quem.showModal();
 }
 
+function ajustarEtiqueta() {
+  const medida = Math.max(80, Math.ceil(etiquetaTexto.getComputedTextLength()) + 12);
+  etiquetaFundo.setAttribute("width", medida);
+  etiquetaFundo.setAttribute("x", 44 - medida);
+  etiquetaTexto.setAttribute("x", 44 - medida / 2);
+}
+
+function ajustarFaixa() {
+  faixaTexto.style.fontSize = "";
+  faixaTexto.setAttribute("y", "63");
+  const medida = faixaTexto.getComputedTextLength();
+  if (medida <= 176) return;
+  const tamanho = (36 * 176) / medida;
+  faixaTexto.style.fontSize = `${tamanho}px`;
+  faixaTexto.setAttribute("y", `${50 + tamanho * 0.36}`);
+}
+
 function aplicarNome(texto) {
-  const primeiro = texto.trim().split(/\s+/)[0].toLocaleLowerCase("pt-BR");
-  const pessoa = CONFIG.pessoas.find(({ nomes }) => nomes.includes(primeiro)) ?? CONFIG.desconhecido;
-  if (pessoa.faixa) faixaTexto.textContent = pessoa.faixa;
-  if (faixaTexto.textContent.length > 6) {
-    faixaTexto.setAttribute("textLength", "176");
-    faixaTexto.setAttribute("lengthAdjust", "spacingAndGlyphs");
+  const digitado = texto.trim().replace(/\s+/g, " ");
+  const primeiro = digitado.split(" ")[0].toLocaleLowerCase("pt-BR");
+  const pessoa = CONFIG.pessoas.find(({ nomes }) => nomes.includes(primeiro)) ?? {
+    ...CONFIG.desconhecido,
+    apelido: digitado.charAt(0).toLocaleUpperCase("pt-BR") + digitado.slice(1)
+  };
+  if (pessoa.apelido) {
+    faixaTexto.textContent = pessoa.apelido;
+    etiquetaTexto.textContent = `pra ${pessoa.apelido}`;
+    document.title = `Um presentinho pra ${pessoa.apelido} 🎁`;
+    ajustarEtiqueta();
+    document.fonts?.ready.then(ajustarEtiqueta);
   }
   if (pessoa.recado) recado.textContent = pessoa.recado;
   titulos[1] = `😛 ${faixaTexto.textContent} 😛`;
@@ -250,6 +275,8 @@ function estourar() {
   document.body.dataset.fase = "festa";
   cenaFesta.hidden = false;
   window.scrollTo(0, 0);
+  ajustarFaixa();
+  document.fonts?.load("36px Bungee").then(ajustarFaixa, () => {});
   botaoSom.textContent = video.paused ? "Tocar o som" : "Parar o som";
   if ("mediaSession" in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({ title: titulos[0], artist: $("faixaTexto").textContent });

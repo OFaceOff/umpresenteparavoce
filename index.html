@@ -66,9 +66,9 @@
             <g transform="translate(176 92)">
               <path d="M0 0q14 6 17 22" stroke="#33205c" stroke-width="2" fill="none"/>
               <g transform="translate(17 22) rotate(9)">
-                <rect x="-36" y="0" width="80" height="30" rx="8" fill="#fff"/>
+                <rect id="etiquetaFundo" x="-36" y="0" width="80" height="30" rx="8" fill="#fff"/>
                 <circle cx="4" cy="6" r="3" fill="#bcd7ff"/>
-                <text x="4" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#33205c">pra Myllena</text>
+                <text id="etiquetaTexto" x="4" y="23" text-anchor="middle" font-size="13" font-weight="700" fill="#33205c">pra Myllena</text>
               </g>
             </g>
           </g>
@@ -127,7 +127,7 @@
   <dialog class="pedido" id="quem" aria-labelledby="quemTitulo">
     <form method="dialog" id="quemForm">
       <h2 id="quemTitulo">Qual é o seu primeiro nome?</h2>
-      <input type="text" id="nome" maxlength="30" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" aria-labelledby="quemTitulo" required>
+      <input type="text" id="nome" maxlength="16" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" aria-labelledby="quemTitulo" required>
       <button type="submit" class="pedido-sim">Continuar</button>
     </form>
   </dialog>
